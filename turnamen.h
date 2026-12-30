@@ -42,6 +42,7 @@ struct ListTurnamen
     adrParent first;
 };
 
+
 void createList(ListTurnamen &L);
 adrParent createParent(string nama, string game, long long prizePool);
 adrChild createChild(string idMatch, string timA, string timB, string skor, string status);
@@ -63,5 +64,13 @@ bool updateMatchResult(ListTurnamen L, string idMatch, string skorBaru, string s
 int countChild(adrParent P);
 void showStatistics(ListTurnamen L);
 void filterMatchByStatus(ListTurnamen L, string status);
+
+bool updateParent(ListTurnamen L, adrParent P, string nama, string game, long long prizePool);
+bool updateChild(ListTurnamen L, adrChild C, string idMatch, string timA, string timB, string skor, string status);
+int countMatches(adrParent P);
+int countAllMatches(ListTurnamen L);
+adrParent findMaxPrizePool(ListTurnamen L);
+
+bool isValidStatus(string status);
 
 #endif
