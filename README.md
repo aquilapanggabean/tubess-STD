@@ -1,8 +1,6 @@
-# tubes-STD
-
 # Esports Tournament Management
 
-Tugas Besar Struktur Data menggunakan Multi Linked List (MLL) dengan bahasa C++.
+Tugas Besar Struktur Data menggunakan Multi Linked List (MLL) dengan bahasa C++ berbasis Command Line Interface (CLI).
 
 ## 1. Parent List (ListTurnamen)
 
@@ -37,39 +35,99 @@ Pointer:
 
 ## 3. Relasi dan Aturan Bisnis
 
-- Satu turnamen dapat memiliki banyak pertandingan, dan setiap pertandingan dimiliki oleh satu turnamen.
+- Satu turnamen dapat memiliki nol atau lebih pertandingan.
+- Setiap pertandingan dimiliki oleh satu turnamen.
 - Parent terhubung melalui pointer next, sedangkan child terhubung melalui pointer next dari firstChild milik parent.
 - Jika turnamen belum memiliki pertandingan, firstChild bernilai nullptr.
-- ID pertandingan dipastikan tidak ada duplikasi di seluruh turnamen.
-- Menghapus turnamen juga menghapus seluruh pertandingan milik turnamen tersebut.
-- Memori seluruh turnamen dan pertandingan dibersihkan saat program keluar.
+- Nama turnamen dan ID pertandingan harus unik.
+- Menghapus turnamen juga menghapus seluruh pertandingan miliknya.
+- Status pertandingan terdiri dari Belum Main, Berlangsung, dan Selesai.
+- Prize pool tidak boleh bernilai negatif.
+- Seluruh memori dibersihkan ketika program keluar.
 
 ## 4. Fitur Program
 
-- Tambah turnamen dengan nama, jenis game, dan prize pool.
-- Tambah pertandingan pada turnamen tertentu beserta ID, dua tim, skor, dan status.
-- Cari turnamen beserta daftar pertandingannya.
-- Cari pertandingan berdasarkan ID di seluruh turnamen.
-- Perbarui skor dan status pertandingan.
-- Filter pertandingan berdasarkan status: Belum Main, Berlangsung, atau Selesai.
-- Hapus pertandingan berdasarkan ID dalam satu turnamen.
-- Hapus turnamen beserta seluruh pertandingan miliknya.
-- Tampilkan daftar turnamen.
-- Tampilkan seluruh pertandingan dalam satu turnamen.
-- Tampilkan seluruh turnamen beserta pertandingannya.
-- Tampilkan statistik: jumlah pertandingan per turnamen berdasarkan status, total prize pool, prize pool terbesar, dan turnamen dengan pertandingan terbanyak.
-- Memuat data awal sebagai contoh saat program dijalankan.
-- Validasi input menu dan prize pool.
+### Kelola Turnamen
 
-## 5. Struktur File dan Kompilasi
+- Tambah turnamen
+- Cari turnamen berdasarkan nama
+- Edit nama, game, dan prize pool
+- Hapus turnamen beserta seluruh pertandingannya
+- Tampilkan daftar turnamen
+
+### Kelola Pertandingan
+
+- Tambah pertandingan
+- Cari pertandingan berdasarkan ID di seluruh turnamen
+- Edit ID pertandingan, nama tim, skor, dan status
+- Update skor dan status secara langsung
+- Hapus pertandingan
+- Tampilkan pertandingan dalam satu turnamen
+- Filter pertandingan berdasarkan status
+
+### Tampilkan Seluruh Data
+
+Menampilkan semua turnamen beserta daftar pertandingan yang dimiliki oleh setiap turnamen.
+
+### Statistik Turnamen
+
+- Rekapitulasi pertandingan berdasarkan status
+- Hitung jumlah pertandingan pada satu turnamen
+- Hitung jumlah seluruh pertandingan
+- Hitung total prize pool
+- Cari turnamen dengan prize pool terbesar
+- Cari turnamen dengan pertandingan terbanyak
+
+## 5. Struktur Menu
+
+```text
+===== ESPORTS TOURNAMENT MANAGEMENT =====
+1. Kelola turnamen
+2. Kelola pertandingan
+3. Tampilkan seluruh data
+4. Statistik turnamen
+0. Keluar
+```
+
+Setiap menu memiliki submenu sesuai dengan operasi yang tersedia. Pengelompokan menu dilakukan agar program lebih sederhana dan mudah digunakan.
+
+## 6. Struktur File
 
 - main.cpp: Program utama dan antarmuka menu CLI
-- turnamen.h: Deklarasi tipe data struct dan prototipe fungsi
+- turnamen.h: Definisi tipe data, struktur ADT, dan deklarasi fungsi
 - turnamen.cpp: Implementasi operasi Multi Linked List
 - README.md: Dokumentasi proyek
 
-Perintah kompilasi:
+## 7. Cara Menjalankan
+
+Clone repository:
 
 ```bash
-g++ main.cpp turnamen.cpp -o tubes
+git clone https://github.com/aquilapanggabean/tubess-STD.git
+cd tubess-STD
 ```
+
+Kompilasi program menggunakan G++:
+
+```bash
+g++ main.cpp turnamen.cpp -o tubess.exe
+```
+
+Jalankan program melalui PowerShell:
+
+```powershell
+.\tubess.exe
+```
+
+Program memuat tiga turnamen dan enam pertandingan sebagai data awal. Seluruh data disimpan dalam memori selama program berjalan.
+
+## 8. Versi Website
+
+Selain versi CLI, proyek ini juga menyediakan versi website bernama **CIRCUIT** sebagai pengembangan tambahan dengan antarmuka interaktif untuk pengelolaan turnamen eSports dan visualisasi struktur data Multi Linked List.
+
+**Akses website:**
+
+[CIRCUIT - Esports Tournament Management](https://circuit-weld.vercel.app/)
+
+Versi website dikembangkan untuk memudahkan penggunaan, visualisasi, dan demonstrasi konsep Multi Linked List.
+
